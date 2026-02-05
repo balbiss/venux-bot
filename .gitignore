@@ -1,0 +1,9 @@
+node_modules/
+.env
+sessions.json
+bot.log
+error.log
+package-lock.json
+.DS_Store
+*.png
+*.webp

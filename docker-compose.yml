@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  lovable-bot:
+    image: venux-bot-local:latest
+    build: .
+    container_name: venux-acessor-bot
+    restart: always
+    ports:
+      - "8787:8787"
+    environment:
+      - PORT=8787
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - WEBHOOK_URL=http://82.29.59.13:8787/webhook
+      - OPENAI_MODEL=gpt-4o-mini
+    volumes:
+      - bot-data:/app/data
+    # Re-link log and sessions to persistent volume
+    command: >
+      sh -c "mkdir -p /app/data && 
+             touch /app/data/sessions.json && 
+             ln -sf /app/data/sessions.json /app/sessions.json &&
+             touch /app/data/bot.log && 
+             ln -sf /app/data/bot.log /app/bot.log &&
+             node server.mjs"
+
+volumes:
+  bot-data:
